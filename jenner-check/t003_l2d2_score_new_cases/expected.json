@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-19T11:45:14.534582Z",
+  "_captured_run_id": "r_c54d59e4b4fb459cb52831b772e2038f",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set PMLR.DEVELOP has 60 observations and 48 variables.",
+    "NOTE: There were 45 observations read from the data set PMLR.DEVELOP.",
+    "NOTE: The data set WORK.TRAIN has 45 observations and 48 variables.",
+    "NOTE: There were 15 observations read from the data set PMLR.DEVELOP."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

@@ -1,0 +1,170 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          /* mock stand-in for pmlr.develop: the course data set is not in the bundle */
+3          %let PMLRfolder=.;
+4          libname pmlr ".";
+NOTE: Libref PMLR was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_c54d59e4b4fb459cb52831b772e2038f
+5          data pmlr.develop;
+6             array x{45} ACCTAGE DDA DDABAL DEP DEPAMT CASHBK CHECKS DIRDEP NSF NSFAMT PHONE TELLER SAV SAVBAL ATM ATMAMT POS POSAMT CD CDBAL IRA IRABAL LOC LOCBAL INV INVBAL ILS ILSBAL MM MMBAL MMCRED MTG MTGBAL CC CCBAL CCPURC SDB INCOME HMOWN LORES HMVAL AGE CRSCORE MOVED INAREA;
+7             length branch $3 res $1;
+8             do i=1 to 60;
+9                do j=1 to 45; x{j}=mod(i*7+j*13,11)+(j=1)*mod(i,5); end;
+10               DDA=mod(i,2); SAV=mod(i,3)=0; CD=mod(i,7)=0;
+11               DDABAL=mod(i*37,500); DEP=mod(i,6); DEPAMT=mod(i*53,900); CASHBK=mod(i,3); CHECKS=mod(i*5,9);
+12               if mod(i,10)=0 then SAVBAL=.;
+13               branch=cats("B",mod(i,4)+1);
+14               res=substr("URS",mod(i,3)+1,1);
+15               ins=(mod(i*i+i,5)<2);
+16               output;
+17            end;
+18            drop i j;
+19         run;
+
+NOTE: The data set PMLR.DEVELOP has 60 observations and 48 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20
+21         /* mock stand-ins for work.train and pmlr.new */
+22         data work.train; set pmlr.develop(firstobs=1 obs=45); run;
+
+NOTE: There were 45 observations read from the data set PMLR.DEVELOP.
+NOTE: The data set WORK.TRAIN has 45 observations and 48 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+23         data pmlr.new; set pmlr.develop(firstobs=46 obs=60); run;
+
+NOTE: There were 15 observations read from the data set PMLR.DEVELOP.
+NOTE: The data set PMLR.NEW has 15 observations and 48 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+24
+25         /* ===================================================== */
+26         /* Lesson 2, Section 1: l2d2.sas
+27            Demonstration: Scoring New Cases
+28            [m642_1_n; derived from pmlr02d02.sas]                */
+29         /* ===================================================== */
+30
+31         /* Score a new data set with one run of the LOGISTIC procedure with the
+32            SCORE statement.  */
+33
+34         proc logistic data=work.train noprint;
+35            class res (param=ref ref='S');
+36            model ins(event='1')= res dda ddabal dep depamt cashbk checks;
+37            score data = pmlr.new out=work.scored1;
+38         run;
+NOTE: The data set WORK.SCORED1 has 15 observations and 52 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+39
+40         title1 "Predicted Probabilities from Scored Data Set";
+41         proc print data=work.scored1(obs=10);
+42            var p_1 dda ddabal dep depamt cashbk checks res;
+43         run;
+
+NOTE: There were 10 observations read from the data set WORK.SCORED1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45         title1 "Mean of Predicted Probabilities from Scored Data Set";
+46         proc means data=work.scored1 mean nolabels;
+47            var p_1;
+48         run;
+NOTE: There were 15 observations read from the data set WORK.SCORED1.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+49
+50         /* Score a new data set with the OUTMODEL= amd INMODEL= options */
+51
+52         proc logistic data=work.train outmodel=work.scoredata noprint;
+53            class res (param=ref ref='S');
+54            model ins(event='1')= res dda ddabal dep depamt cashbk checks;
+55         run;
+NOTE: The data set WORK.SCOREDATA has 106 observations and 19 variables.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56
+57         proc logistic inmodel=work.scoredata noprint;
+58            score data = pmlr.new out=work.scored2;
+59         run;
+NOTE: The data set WORK.SCORED2 has 15 observations and 52 variables.
+NOTE: PROC LOGISTIC scored 1 SCORE statement(s) from INMODEL=work.scoredata without refitting.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60
+61         title1 "Predicted Probabilities from Scored Data Set";
+62         proc print data=work.scored2(obs=10);
+63            var p_1 dda ddabal dep depamt cashbk checks res;
+64         run;
+
+NOTE: There were 10 observations read from the data set WORK.SCORED2.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+65
+66         /* Score a new data set with the CODE Statement  */
+67
+68         proc logistic data=work.train noprint;
+69            class res (param=ref ref='S');
+70            model ins(event='1')= res dda ddabal dep depamt cashbk checks;
+71            code file="&PMLRfolder/pmlr_score.txt";
+72         run;
+NOTE: The scoring code was written to ././pmlr_score.txt.
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+73
+74         data work.scored3;
+75            set pmlr.new;
+76            %include "&PMLRfolder/pmlr_score.txt";
+77         run;
+
+NOTE: There were 15 observations read from the data set PMLR.NEW.
+NOTE: The data set WORK.SCORED3 has 15 observations and 52 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+132
+133        title1 "Predicted Probabilities from Scored Data Set";
+134        proc print data=work.scored3(obs=10);
+135           var p_ins1 dda ddabal dep depamt cashbk checks res;
+136        run;
+
+NOTE: There were 10 observations read from the data set WORK.SCORED3.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+137        title1 ;

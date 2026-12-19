@@ -1,0 +1,38 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data iout;
+4          	infile datalines dlm="," dsd;
+5          	input student Q Score;
+6          datalines;
+107        ;
+108        run;
+
+NOTE: The data set WORK.IOUT has 100 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+109
+110        proc sort data=iout out=ioutSorted;
+111        	by student;
+112        run;
+NOTE: There were 100 observations read from the data set WORK.IOUT.
+NOTE: The data set WORK.IOUTSORTED has 100 observations and 3 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+113
+114        proc means data=ioutSorted mean;
+115        	by student;
+116        	var Score;
+117        run;
+NOTE: There were 100 observations read from the data set WORK.IOUTSORTED.
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

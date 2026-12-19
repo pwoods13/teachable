@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_homework6_student_means",
+  "source_file": "myfolders/Homework6.sas",
+  "source_blob_sha": "036f746f75bcfacaa90c0a907807e483188ff85a",
+  "source_commit": "937a630b9523abb5052d597a7d98c915a32ab9dc",
+  "notes": "Homework6.sas: sort and PROC MEANS by student; infile of iout.csv replaced with 100 inline datalines rows of that file"
+}

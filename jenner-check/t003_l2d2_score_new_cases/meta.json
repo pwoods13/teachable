@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_l2d2_score_new_cases",
+  "source_file": "myfolders/EPMLR51/programs/l2d2.sas",
+  "source_blob_sha": "2ae54e80c900f64efa3d87ccd954b0b705ececb3",
+  "source_commit": "937a630b9523abb5052d597a7d98c915a32ab9dc",
+  "notes": "l2d2.sas unmodified; autoexec builds mock pmlr.develop, work.train and pmlr.new"
+}

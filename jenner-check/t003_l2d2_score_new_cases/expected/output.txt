@@ -1,0 +1,60 @@
+                                      Predicted Probabilities from Scored Data Set                                     1
+                                                                                 11:45 Saturday, December 19, 2026
+
+                      Obs        P_1    DDA    DDABAL    DEP    DEPAMT    CASHBK    CHECKS    res
+
+                        1    0.68614     0       202      4       638        1         5       R
+                        2    0.54860     1       239      5       691        2         1       S
+                        3    0.58625     0       276      0       744        0         6       U
+                        4    0.44061     1       313      1       797        1         2       R
+                        5    0.58825     0       350      2       850        2         7       S
+                        6    0.67254     1       387      3         3        0         3       U
+                        7    0.78836     0       424      4        56        1         8       R
+                        8    0.67435     1       461      5       109        2         4       S
+                        9    0.66030     0       498      0       162        0         0       U
+                       10    0.47514     1        35      1       215        1         5       R
+
+                                  Mean of Predicted Probabilities from Scored Data Set                                 2
+                                                                                 11:45 Saturday, December 19, 2026
+
+                                                  The MEANS Procedure
+
+                                                Analysis Variable : P_1
+
+                                                              Mean
+                                                      ------------
+                                                         0.6117168
+                                                      ------------
+
+                                      Predicted Probabilities from Scored Data Set                                     3
+                                                                                 11:45 Saturday, December 19, 2026
+
+                      Obs        P_1    DDA    DDABAL    DEP    DEPAMT    CASHBK    CHECKS    res
+
+                        1    0.68614     0       202      4       638        1         5       R
+                        2    0.54860     1       239      5       691        2         1       S
+                        3    0.58625     0       276      0       744        0         6       U
+                        4    0.44061     1       313      1       797        1         2       R
+                        5    0.58825     0       350      2       850        2         7       S
+                        6    0.67254     1       387      3         3        0         3       U
+                        7    0.78836     0       424      4        56        1         8       R
+                        8    0.67435     1       461      5       109        2         4       S
+                        9    0.66030     0       498      0       162        0         0       U
+                       10    0.47514     1        35      1       215        1         5       R
+
+                                      Predicted Probabilities from Scored Data Set                                     4
+                                                                                 11:45 Saturday, December 19, 2026
+
+                      Obs     P_ins1    DDA    DDABAL    DEP    DEPAMT    CASHBK    CHECKS    res
+
+                        1    0.68614     0       202      4       638        1         5       R
+                        2    0.54860     1       239      5       691        2         1       S
+                        3    0.58625     0       276      0       744        0         6       U
+                        4    0.44061     1       313      1       797        1         2       R
+                        5    0.58825     0       350      2       850        2         7       S
+                        6    0.67254     1       387      3         3        0         3       U
+                        7    0.78836     0       424      4        56        1         8       R
+                        8    0.67435     1       461      5       109        2         4       S
+                        9    0.66030     0       498      0       162        0         0       U
+                       10    0.47514     1        35      1       215        1         5       R
+

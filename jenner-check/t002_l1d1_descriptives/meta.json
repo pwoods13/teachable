@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_l1d1_descriptives",
+  "source_file": "myfolders/EPMLR51/programs/l1d1.sas",
+  "source_blob_sha": "d0c9afe493ed9399157f58c2305ed2c8f49d8ae5",
+  "source_commit": "937a630b9523abb5052d597a7d98c915a32ab9dc",
+  "notes": "l1d1.sas unmodified; autoexec builds a 60-row mock pmlr.develop with the same variable names"
+}
